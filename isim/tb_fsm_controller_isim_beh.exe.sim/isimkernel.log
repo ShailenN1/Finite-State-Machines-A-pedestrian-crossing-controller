@@ -1,0 +1,10 @@
+Command line:
+   tb_fsm_controller_isim_beh.exe
+     -simmode  gui
+     -simrunnum  0
+     -socket  59689
+
+Thu Nov 26 18:27:43 2026
+
+
+ Elaboration Time: 0.03 sec
