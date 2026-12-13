@@ -1,0 +1,2 @@
+vhdl work "fsm_controller.vhd"
+vhdl work "tb_fsm_controller.vhd"

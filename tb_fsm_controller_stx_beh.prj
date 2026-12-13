@@ -1,0 +1,2 @@
+vhdl isim_temp "fsm_controller.vhd"
+vhdl isim_temp "tb_fsm_controller.vhd"

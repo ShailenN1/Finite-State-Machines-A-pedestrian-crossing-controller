@@ -1,0 +1,41 @@
+//! **************************************************************************
+// Written by: Map P.20131013 on Thu Nov 26 18:21:22 2026
+//! **************************************************************************
+
+SCHEMATIC START;
+COMP "LEDS<0>" LOCATE = SITE "U16" LEVEL 1;
+COMP "LEDS<1>" LOCATE = SITE "V16" LEVEL 1;
+COMP "LEDS<2>" LOCATE = SITE "U15" LEVEL 1;
+COMP "LEDS<3>" LOCATE = SITE "V15" LEVEL 1;
+COMP "LEDS<4>" LOCATE = SITE "M11" LEVEL 1;
+COMP "AN<0>" LOCATE = SITE "N16" LEVEL 1;
+COMP "REQ" LOCATE = SITE "T10" LEVEL 1;
+COMP "AN<1>" LOCATE = SITE "N15" LEVEL 1;
+COMP "AN<2>" LOCATE = SITE "P18" LEVEL 1;
+COMP "AN<3>" LOCATE = SITE "P17" LEVEL 1;
+COMP "RST" LOCATE = SITE "A8" LEVEL 1;
+COMP "SEG<0>" LOCATE = SITE "L14" LEVEL 1;
+COMP "SEG<1>" LOCATE = SITE "N14" LEVEL 1;
+COMP "SEG<2>" LOCATE = SITE "M14" LEVEL 1;
+COMP "SEG<3>" LOCATE = SITE "U18" LEVEL 1;
+COMP "SEG<4>" LOCATE = SITE "U17" LEVEL 1;
+COMP "SEG<5>" LOCATE = SITE "T18" LEVEL 1;
+COMP "CLK" LOCATE = SITE "V10" LEVEL 1;
+COMP "SEG<6>" LOCATE = SITE "T17" LEVEL 1;
+TIMEGRP sys_clk_pin = BEL "U1_CLK_DIV/divider_0" BEL "U1_CLK_DIV/divider_1"
+        BEL "U1_CLK_DIV/divider_2" BEL "U1_CLK_DIV/divider_3" BEL
+        "U1_CLK_DIV/divider_4" BEL "U1_CLK_DIV/divider_5" BEL
+        "U1_CLK_DIV/divider_6" BEL "U1_CLK_DIV/divider_7" BEL
+        "U1_CLK_DIV/divider_8" BEL "U1_CLK_DIV/divider_9" BEL
+        "U1_CLK_DIV/divider_10" BEL "U1_CLK_DIV/divider_11" BEL
+        "U1_CLK_DIV/divider_12" BEL "U1_CLK_DIV/divider_13" BEL
+        "U1_CLK_DIV/divider_14" BEL "U1_CLK_DIV/divider_15" BEL
+        "U1_CLK_DIV/divider_16" BEL "U1_CLK_DIV/divider_17" BEL
+        "U1_CLK_DIV/divider_18" BEL "U1_CLK_DIV/divider_19" BEL
+        "U1_CLK_DIV/divider_20" BEL "U1_CLK_DIV/divider_21" BEL
+        "U1_CLK_DIV/divider_22" BEL "U1_CLK_DIV/divider_23" BEL
+        "U1_CLK_DIV/divider_24" BEL "U1_CLK_DIV/divider_25" BEL
+        "CLK_BUFGP/BUFG";
+TS_sys_clk_pin = PERIOD TIMEGRP "sys_clk_pin" 100 MHz HIGH 50%;
+SCHEMATIC END;
+

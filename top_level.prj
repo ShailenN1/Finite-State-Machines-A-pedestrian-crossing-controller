@@ -1,0 +1,4 @@
+vhdl work "seven_seg_decoder.vhd"
+vhdl work "fsm_controller.vhd"
+vhdl work "clock_divider.vhd"
+vhdl work "top_level.vhd"

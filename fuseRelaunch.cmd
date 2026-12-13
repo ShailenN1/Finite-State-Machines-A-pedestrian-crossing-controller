@@ -1,0 +1,1 @@
+-intstyle "ise" -incremental -lib "secureip" -o "/home/ise/ISE/Lab7_fsm_group35/tb_fsm_controller_isim_beh.exe" -prj "/home/ise/ISE/Lab7_fsm_group35/tb_fsm_controller_beh.prj" "work.tb_fsm_controller" 
