@@ -2,7 +2,6 @@
 
 A pedestrian crossing controller built as a **Moore finite state machine** in VHDL and implemented on a **Xilinx Nexys 3** FPGA board. The road stays green until a pedestrian flips a request switch, then the lights run through a full stop, walk, and clear sequence before returning to green.
 
-Built for ENGG\*2410 Digital Design Laboratory (Lab 7: Finite State Machines) at the University of Guelph.
 
 <!-- Add a photo or short video of the board running here, e.g. ![Board demo](board.jpg) -->
 
