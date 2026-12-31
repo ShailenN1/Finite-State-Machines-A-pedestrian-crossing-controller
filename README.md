@@ -19,7 +19,7 @@ After `WALK_CLEAR`, the machine returns to `ROAD_GREEN`.
 
 The design is split into modules joined in a structural top-level wrapper:
 
-- **Clock divider** (`clock_divider.vhd`): counts the 100 MHz board clock with a 29-bit counter and uses one bit as a slow `TICK` to drive the FSM. The bit you pick sets the speed: bit 25 changes state about every 0.67 s, and bit 28 about every 5.4 s. A lower bit makes the states change faster, which is useful in simulation.
+- **Clock divider** (`clock_divider.vhd`): counts the 100 MHz board clock with a 29-bit counter and uses one bit as a slow `TICK` to drive the FSM. The board build uses bit 28, so each state lasts about 5.4 s and a full crossing takes about 16 to 21 s from the request (the switch is only read on a tick). A lower bit makes the states change faster, which is useful in simulation.
 - **FSM controller** (`fsm_controller.vhd`): written in the standard two-process style (a clocked state register with asynchronous reset, plus combinational next-state and output logic). It uses an enumerated state type and a default next-state assignment to avoid inferred latches.
 - **Seven-segment decoder** (`seven_seg_decoder.vhd`): reused from an earlier lab to show the current state code (1 to 4) on the board's display.
 - **Top-level wrapper** (`top_level.vhd`): instantiates all three modules and connects the signals.
