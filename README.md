@@ -1,9 +1,6 @@
 # Pedestrian Crossing Controller (VHDL, FPGA)
 
-A pedestrian crossing controller built as a **Moore finite state machine** in VHDL and implemented on a **Xilinx Nexys 3** FPGA board. The road stays green until a pedestrian flips a request switch, then the lights run through a full stop, walk, and clear sequence before returning to green.
-
-
-<!-- Add a photo or short video of the board running here, e.g. ![Board demo](board.jpg) -->
+A pedestrian crossing controller built as a **Moore finite state machine** in VHDL and implemented on a **Xilinx Nexys 3** FPGA board. The road stays green until a pedestrian flips a request switch, then the lights run through a full stop, walk, and clear sequence before returning to green. Built as a lab project in a team of four.
 
 ## How it works
 
@@ -22,7 +19,7 @@ After `WALK_CLEAR`, the machine returns to `ROAD_GREEN`.
 
 The design is split into modules joined in a structural top-level wrapper:
 
-- **Clock divider** (`clock_divider.vhd`): counts the 100 MHz board clock with a 26-bit counter and uses one bit as a slow `TICK` to drive the FSM. With bit 25, each state lasts roughly 0.67 seconds. Using a lower bit makes the states change faster.
+- **Clock divider** (`clock_divider.vhd`): counts the 100 MHz board clock with a 29-bit counter and uses one bit as a slow `TICK` to drive the FSM. The bit you pick sets the speed: bit 25 changes state about every 0.67 s, and bit 28 about every 5.4 s. A lower bit makes the states change faster, which is useful in simulation.
 - **FSM controller** (`fsm_controller.vhd`): written in the standard two-process style (a clocked state register with asynchronous reset, plus combinational next-state and output logic). It uses an enumerated state type and a default next-state assignment to avoid inferred latches.
 - **Seven-segment decoder** (`seven_seg_decoder.vhd`): reused from an earlier lab to show the current state code (1 to 4) on the board's display.
 - **Top-level wrapper** (`top_level.vhd`): instantiates all three modules and connects the signals.
@@ -44,9 +41,10 @@ The outputs depend only on the current state, not on the inputs, so they stay st
 
 ## Simulation
 
-The FSM was verified in ISim with a testbench (`tb_fsm_controller.vhd`). The testbench drives the FSM directly with a fast tick (20 ns period) instead of the divided board clock, so a full crossing cycle can be observed in a short simulation. It applies `RST` and `REQ` and checks that `LEDS` and `STATE` follow the state table above.
+The FSM was verified in ISim with a testbench (`tb_fsm_controller.vhd`). The testbench drives the FSM directly with a fast tick (20 ns period) instead of the divided board clock, so a full crossing cycle can be observed in a short simulation. It applies an initial reset, a single request pulse, a continuously held request (which repeats the cycle with one tick of green in between), and a mid-cycle asynchronous reset. The resulting waveform is inspected in ISim to confirm that `LEDS` and `STATE` follow the state table above.
 
-
+<!-- After adding your waveform screenshot, uncomment the line below -->
+<!-- ![Simulation waveform of the crossing cycle](waveform.png) -->
 
 ## Repository contents
 
